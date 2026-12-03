@@ -1,0 +1,86 @@
+[hidden]{display:none!important}
+img{max-width:100%}
+/* VOICE everyday: a weekly science check-in for 10th graders
+   IDEA a lab notebook / scientific plate: specimen labels, ruled lines, two inks
+   PICTURE the 10-week review calendar band, each week a plate tagged by science domain
+   COLOUR school colours: green leads, black bands, baby blue accents
+   TYPE Oswald display (athletic school lettering) + Atkinson Hyperlegible Next text
+   LAYOUT laptop: title + CAST explainer left, calendar plate right, teacher buttons full width; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1110);--ink:light-dark(#111111,#e9efec);--mute:light-dark(#4a524e,#a4b0aa);--line:light-dark(#d6e2dc,#26302b);--soft:light-dark(#e6f4fb,#13202a);--blue:light-dark(#0b5530,#5fd08a);--blueBg:#06351d;--baby:#8fd0f2;--black:#101010;--red:light-dark(#c1121f,#ff7b84);--green:light-dark(#0b5530,#5fd08a);--LS:light-dark(#0b5530,#5fd08a);--PS:light-dark(#1f6fae,#8fd0f2);--ESS:light-dark(#9a5b00,#f0b35a);--ETS:light-dark(#6b3fa0,#c6a1f2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible Next",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:600;line-height:1.08;letter-spacing:0;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:21px}
+p{margin:0 0 .8em}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.util{background:var(--black);color:#fff;font-size:14px;padding-block:6px;display:flex;justify-content:flex-end;gap:18px;flex-wrap:wrap}
+.util button{color:#fff;background:none;border:0;font:inherit;cursor:pointer;padding:6px 0}.util button:hover{color:var(--baby)}
+.mast{background:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px 28px;padding-block:18px;flex-wrap:wrap}
+.logo{width:clamp(220px,34vw,380px);height:auto;display:block}
+.crest{flex:none;width:64px;height:64px;border-radius:50%;background:var(--green);display:grid;place-items:center;border:3px solid var(--baby)}
+.mast h1{font-size:clamp(24px,3.4vw,34px);margin:0;text-transform:uppercase;letter-spacing:.01em}
+.mast p{margin:0;color:#2c3a33;font-size:14px;text-align:right;max-width:30em;line-height:1.45}
+@media(max-width:600px){.mast p{text-align:left}}
+.nav{background:#06351d;color:#fff;display:flex;gap:4px 22px;flex-wrap:wrap;padding-block:0;border-bottom:4px solid var(--baby)}
+.nav button{color:#fff;background:none;border:0;font:600 15px "Atkinson Hyperlegible Next",Verdana,sans-serif;text-transform:uppercase;letter-spacing:.03em;padding:13px 0;cursor:pointer}.nav button:hover{color:var(--baby)}
+.linkbtn{color:inherit;background:none;border:0;font:inherit;text-decoration:underline;cursor:pointer;padding:8px 0}
+.heroband{background:linear-gradient(180deg,var(--soft),var(--bg))}
+.blackband{background:var(--black);color:#fff}.blackband .muted{color:#c9d3ce}
+.blackband .tbtn{background:#0b5530;border-color:#0b5530;color:#fff}.blackband .tbtn:hover{background:#fff;color:var(--black);border-color:#fff}
+.blackband #staff{color:var(--baby)!important}
+.hero{display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin:18px 0}
+.fact{border-top:3px solid var(--blue);padding-top:8px}.fact strong{display:block;font-size:24px;font-family:Oswald,Impact,sans-serif}
+.fact span{color:var(--mute);font-size:15px}
+.plate{border:1px solid var(--line);border-radius:10px;padding:18px;background:var(--soft)}
+.weeks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.wk{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px;line-height:1.3}
+.wk b{display:block;font-size:15px}.wk.now{outline:3px solid var(--blue)}
+.dots{display:flex;gap:4px;margin-top:6px}.dot{width:12px;height:12px;border-radius:50%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-top:12px;color:var(--mute)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.teachers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+@media(max-width:600px){.teachers{gap:8px}.tbtn{font-size:18px!important;padding:14px 6px!important}}
+.btn{font:inherit;font-weight:700;border-radius:8px;border:2px solid var(--blue);background:var(--blue);color:var(--bg);padding:12px 18px;min-height:48px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--blue)}
+.btn:hover{filter:brightness(1.1)}.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn:disabled{opacity:.45;cursor:default}
+.tbtn{font-family:Oswald,Impact,sans-serif;font-size:22px;padding:18px}
+.tbtn small{display:block;font:600 13px "Atkinson Hyperlegible Next",Verdana,sans-serif;opacity:.8}
+.card{max-width:760px;margin:0 auto}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,select{font:inherit;font-size:16px;width:100%;padding:11px 12px;border:1.5px solid var(--mute);border-radius:8px;background:var(--bg);color:var(--ink)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.tag{display:inline-block;font-size:14px;font-weight:700;border-radius:999px;padding:3px 10px;color:var(--bg)}
+.progress{display:flex;gap:6px;margin:10px 0 18px}.progress span{flex:1;height:6px;border-radius:3px;background:var(--line)}.progress span.on{background:var(--blue)}
+.qtext{font-size:20px;line-height:1.45;margin:10px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;font:inherit;padding:14px 16px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;display:flex;gap:12px;align-items:flex-start}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:14px}
+.opt.wrong{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.opt.right{border-color:var(--green);background:color-mix(in srgb,var(--green) 12%,var(--bg))}
+.opt:disabled{cursor:default}
+.note{border-left:4px solid var(--blue);background:var(--soft);padding:14px 16px;border-radius:0 8px 8px 0;margin:16px 0}
+.note.bad{border-color:var(--red)}.note.good{border-color:var(--green)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.res{display:grid;gap:10px;margin:16px 0}
+.resrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:12px;border:1px solid var(--line);border-radius:8px}
+.mark{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--mute)}td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(120px,240px) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px}
+.track{position:relative;height:22px;background:var(--soft);border-radius:4px;overflow:hidden}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:4px}
+.track i.second{opacity:.35}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.muted{color:var(--mute);font-size:15px}
+.err{color:var(--red);font-weight:600}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(max-width:600px){.weeks{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:minmax(0,1fr) 4em}.bar .track{grid-column:1/-1;grid-row:2}table{font-size:13px}th,td{padding:6px 4px}}
